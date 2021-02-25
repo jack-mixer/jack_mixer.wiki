@@ -54,7 +54,7 @@ On newer meson versions you can also use `meson compile -C builddir` and `sudo m
 
 ### Ubuntu 18.04
 
-Install build and run-time requirements:
+**Step 1:** Install build and run-time requirements:
 
 ```console
 sudo apt-get install \
@@ -67,7 +67,7 @@ sudo apt-get install \
     python3-docutils \
 ```
 
-The version of meson packaged for Ubuntu 18.04 (0.45.x) is too old to build `jack_mixer`, so we need to install meson >= 0.53.0 from PyPI:
+**Step 1a:** The version of meson packaged for Ubuntu 18.04 (0.45.x) is too old to build `jack_mixer`, so we need to install meson >= 0.53.0 from PyPI into the user's home directory (under `~/.local/`) using `pipx`:
 
 ```console
 sudo apt-get install python3-pip python3-venv
@@ -75,7 +75,7 @@ python3 -m pip install --user pipx
 pipx install meson
 ```
 
-Now open a new shell for the addition of `~/.local/bin` to PATH to take effect, then, in that shell, continue with step 3 and 4 as described above for Ubuntu 20.04.
+Now open a new shell for the addition of `~/.local/bin` to PATH to take effect, then, in that shell, continue with step 2, 3 and 4 as described above for Ubuntu 20.04.
 
 
 ## Related projects
