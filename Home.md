@@ -4,7 +4,7 @@
 
 Debian-based systems **f**umble with the standard Python module search paths in a way, which leaves the standard way of installing Python modules broken - be it via `setuptools` or, as in the case of `jack_mixer`, via `meson`.
 
-These mentioned installations methods rely on the `get_paths` function from the `sysconfig` module of the Python standard library to return the correct installation paths for third-party modules. Even though debian / Ubuntu changes the Python module search path, `sysconfig.get_path()` returns the unchanged standard installation paths. A module, which is installed into one of these paths, will then not be importable (without manipulating `sys.path` manually) on debian / Ubuntu.
+These mentioned installation methods rely on the `get_paths` function from the `sysconfig` module of the Python standard library to return the correct installation paths for third-party modules. Even though debian / Ubuntu changes the Python module search path, `sysconfig.get_path()` returns the unchanged standard installation paths. A module, which is installed into one of these paths, will then not be importable (without manipulating `sys.path` manually) on debian / Ubuntu.
 
 Ubuntu packagers say they don't support running software not installed via their package management, so they are not going to fix this.
 
