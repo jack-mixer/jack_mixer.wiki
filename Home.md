@@ -39,7 +39,9 @@ cd jack_mixer
 **Step 3:** Edit the `jack_mixer` start script to let it find the `jack_mixer` module:
 
 ```console
-sed -i 's|import sys|import sys\nimport sysconfig\nsys.path.insert(0, sysconfig.get_path('purelib'))|' jack_mixer/__main__.py
+sed -i -e \
+  's|import sys|import sys\nimport sysconfig\nsys.path.insert(0, sysconfig.get_path('purelib'))|' \
+  jack_mixer/__main__.py
 ```
 
 **Step 4:** Then build and install `jack_mixer`:
