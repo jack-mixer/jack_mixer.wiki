@@ -18,10 +18,13 @@ This is not supported out-of-box in the vanilla `jack_mixer` sources, since we d
 ```console
 sudo apt-get install \
     build-essential \
+    jackd2 \
     libglib2.0-dev \
     libjack-jackd2-dev \
     meson \
-    pkgconf
+    pkgconf \
+    python-gi \
+    python-xdg
 ```
 
 **Step 2:** Get the sources from the Git repo:
@@ -74,10 +77,13 @@ With meson versions >= 0.54.0 you can also use `meson compile -C builddir` and `
 ```console
 sudo apt-get install \
     build-essential \
+    jackd2 \
     libglib2.0-dev \
     libjack-jackd2-dev \
     ninja-build \
-    pkgconf
+    pkgconf \
+    python-gi \
+    python-xdg
 ```
 
 **Step 1a:** The version of meson packaged for Ubuntu 18.04 (0.45.x) is too old to build `jack_mixer`, so we need to install [meson](https://mesonbuild.com/) >= 0.53.0 from PyPI under `/usr/local`:
