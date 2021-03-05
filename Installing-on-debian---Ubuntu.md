@@ -1,8 +1,31 @@
 # Installing from a source distribution or a Git repo checkout on debian-based distributions
 
+## Background Information
+
+(You can skip directly to the following sections, if you are only interested in the "how" and not the "why".)
+
 Debian-based systems **f**umble with the standard Python module search paths in a way, which leaves the standard way of installing Python modules broken - be it via `autotools` or, as in the case of `jack_mixer`, via `meson`.
 
 These mentioned installation methods rely on the `get_paths` function from the `sysconfig` module of the Python standard library to return the correct installation paths for third-party modules. Even though debian / Ubuntu changes the Python module search path, `sysconfig.get_path()` returns the unchanged standard installation paths. A module, which is installed into one of these paths, will then not be importable (without manipulating `sys.path` manually) on debian / Ubuntu.
+
+The following Python interactive session on Ubuntu 20.04 demonstrates the discrepancy between `sys.path` and `sysconfig.get_paths()` (some line-breaks added for better readability):
+
+```console
+$ python3
+Python 3.8.5 (default, Jul 28 2020, 12:59:40)
+[GCC 9.3.0] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import sys
+>>> sys.path
+['', '/usr/lib/python38.zip', '/usr/lib/python3.8', '/usr/lib/python3.8/lib-dynload',
+ '/usr/local/lib/python3.8/dist-packages', '/usr/lib/python3/dist-packages']
+>>> import sysconfig
+>>> sysconfig.get_paths(scheme='posix_prefix')
+{'stdlib': '/usr/lib/python3.8', 'platstdlib': '/usr/lib/python3.8', 
+ 'purelib': '/usr/lib/python3.8/site-packages', 'platlib': '/usr/lib/python3.8/site-packages', 
+ 'include': '/usr/include/python3.8', 'platinclude': '/usr/include/python3.8', 
+ 'scripts': '/usr/bin', 'data': '/usr'}
+```
 
 Ubuntu packagers say they don't support running software not installed via their package management, so they are not going to fix this.
 
