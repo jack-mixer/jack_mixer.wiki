@@ -90,7 +90,7 @@ ninja -C builddir
 sudo ninja -C builddir install
 ```
 
-With meson versions >= 0.54.0 you can also use `meson compile -C builddir` and `sudo meson install -C builddir` instead.
+With meson versions >= 0.54.0 you can also use `meson compile -C builddir` and `sudo meson install -C builddir` instead, for the last two commands.
 
 
 ## Ubuntu 18.04
