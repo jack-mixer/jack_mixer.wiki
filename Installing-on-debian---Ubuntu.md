@@ -46,8 +46,8 @@ sudo apt-get install \
     libjack-jackd2-dev \
     meson \
     pkgconf \
-    python-gi \
-    python-xdg
+    python3-gi \
+    python3-xdg
 ```
 
 **Step 2:** Get the sources from the Git repo:
