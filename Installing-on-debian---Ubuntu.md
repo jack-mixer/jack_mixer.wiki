@@ -55,7 +55,7 @@ sudo apt-get install \
 For this, we need some additional build dependencies:
 
 ```console
-sudo apt-get install cython git python3-docutils
+sudo apt-get install cython3 git python3-docutils
 ```
 
 Then clone the `jack_mixer` Git repository:
