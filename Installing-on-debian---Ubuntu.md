@@ -78,7 +78,7 @@ cd jack_mixer-15
 
 ```console
 sed -i -e \
-  's|import sys$|import sys\nimport sysconfig\nsys.path.insert(0, sysconfig.get_path("purelib"))|' \
+  's|import sys$|import sys, sysconfig\nsys.path.insert(0, sysconfig.get_path("purelib"))|' \
   jack_mixer/__main__.py
 ```
 
